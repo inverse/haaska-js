@@ -1,0 +1,25 @@
+service: haaska-js
+
+provider:
+  name: aws
+  runtime: nodejs26.x
+  architecture: arm64
+  region: ${opt:region, 'eu-west-1'}
+  stage: prod
+
+functions:
+  haaska:
+    handler: src/index.handler
+    description: Home Assistant Alexa Smart Home Skill adapter
+    timeout: 30
+    events:
+      - alexaSmartHome:
+          appId: ${env:ALEXA_SKILL_ID}
+
+package:
+  patterns:
+    - '!**'
+    - src/**
+    - package.json
+    - config/**
+    - node_modules/undici/**

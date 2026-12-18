@@ -1,0 +1,9 @@
+{
+  "url": "http://localhost:8123/api",
+  "bearer_token": "",
+  "debug": false,
+  "ssl_client": {
+    "cert": "",
+    "key": ""
+  }
+}

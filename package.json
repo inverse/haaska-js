@@ -1,0 +1,32 @@
+{
+  "name": "haaska",
+  "version": "1.0.0",
+  "description": "Home Assistant Alexa Smart Home Skill adapter (AWS Lambda)",
+  "license": "MIT",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "validate": "node scripts/validate.js",
+    "deploy": "npm run lint && npm run validate && npm ci && serverless deploy",
+    "remove": "serverless remove",
+    "logs": "serverless logs -f haaska -t",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "undici": "^7.0.0"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "osls": "github:oss-serverless/serverless",
+    "oxlint": "^1.98.0"
+  },
+  "lint-staged": {
+    "*.js": "oxlint"
+  }
+}
