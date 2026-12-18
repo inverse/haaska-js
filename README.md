@@ -6,11 +6,9 @@ Alexa Smart Home Skill API. The Lambda forwards each Alexa event to `POST <url>/
 
 ## Setup
 
-Create a Smart Home Skill in the [Amazon Alexa Developer Console](https://developer.amazon.com/alexa/console/ask):
-1. Click **Create Skill**
-2. Enter a skill name (e.g. "haaska")
-3. Select **Smart Home** and **Provision your own**
-4. Copy your **Skill ID** (format: `amzn1.ask.skill.xxxx`)
+**→ [Read the full setup guide](docs/SETUP.md)**
+
+Quick start: Create a Smart Home Skill in the [Amazon Alexa Developer Console](https://developer.amazon.com/alexa/console/ask) and copy your **Skill ID** (format: `amzn1.ask.skill.xxxx`), then follow [docs/SETUP.md](docs/SETUP.md) for step-by-step instructions covering Home Assistant config, AWS Lambda deployment, account linking, and testing.
 
 ## Config
 
@@ -20,7 +18,6 @@ Create a Smart Home Skill in the [Amazon Alexa Developer Console](https://develo
 |---|---|
 | `url` (or `ha_url`) | Home Assistant base URL; a trailing `/api` and `/` are stripped |
 | `bearer_token` | long-lived access token |
-| `ssl_verify` (or `ha_cert`) | `true`/`false`, or path to a CA bundle |
 | `ssl_client` | optional `{"cert": "client.pem", "key": "client.key"}` client certificate; omit or leave empty to disable |
 | `debug` | verbose logging |
 
