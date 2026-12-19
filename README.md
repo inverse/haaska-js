@@ -1,8 +1,12 @@
-# haaska-js (Node.js)
+# haaska-js
+
+<img src="assets/logo.svg" alt="haaska-js logo" width="120" height="120">
 
 Node.js port of [haaska](https://github.com/mike-grant/haaska): an AWS Lambda bridge between the
 [Home Assistant Smart Home API](https://www.home-assistant.io/integrations/alexa.smart_home/) and the
-Alexa Smart Home Skill API. The Lambda forwards each Alexa event to `POST <url>/api/alexa/smart_home`.
+Alexa Smart Home Skill API.
+
+Enables you to control your Home Assistant smart home devices with Alexa.
 
 ## Setup
 
@@ -18,7 +22,7 @@ Quick start: Create a Smart Home Skill in the [Amazon Alexa Developer Console](h
 |---|---|
 | `url` (or `ha_url`) | Home Assistant base URL; a trailing `/api` and `/` are stripped |
 | `bearer_token` | long-lived access token |
-| `ssl_client` | optional `{"cert": "client.pem", "key": "client.key"}` client certificate; omit or leave empty to disable |
+| `ssl_client` | **Optional**: mutual TLS client certificate (`{"cert": "client.pem", "key": "client.key"}`) for authenticating to Home Assistant. Useful when using a reverse proxy like Cloudflare Tunnel with mTLS enforcement. Omit or leave empty to disable. |
 | `debug` | verbose logging |
 
 `ssl_client` paths are relative to the `config/` directory (absolute paths also work). Put the certificate and key files in `config/` so they are packaged with the deploy (`serverless.yml` only ships `config/**`). Both must be set, and `npm run validate` (and startup) fails if either file is missing.
