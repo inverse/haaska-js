@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="haaska-js logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#13233F"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+
+    <radialGradient id="glowCyan" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowAmber" cx="52%" cy="68%" r="48%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="houseGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+
+    <linearGradient id="houseFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="alexaGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+
+    <linearGradient id="lambdaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="45%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <filter id="waveGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="lambdaGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Squircle container -->
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#bg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#glowCyan)"/>
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#glowAmber)"/>
+  <rect x="11.5" y="11.5" width="233" height="233" rx="52.5" fill="none" stroke="url(#borderGrad)" stroke-width="3"/>
+
+  <!-- Alexa-style voice waves radiating above the roof -->
+  <g fill="none" stroke="url(#alexaGrad)" stroke-linecap="round" filter="url(#waveGlow)">
+    <path d="M 109.6 58.6 A 26 26 0 0 1 146.4 58.6" stroke-width="6.5" opacity="0.95"/>
+    <path d="M 97.8 46.8 A 42 42 0 0 1 158.2 46.8" stroke-width="5.5" opacity="0.48"/>
+  </g>
+
+  <!-- Subtle interior fill for house -->
+  <path d="M 72 117 L 128 72 L 184 117 L 184 188 Q 184 202 170 202 L 86 202 Q 72 202 72 188 Z" fill="url(#houseFill)"/>
+
+  <!-- House walls & base (drawn cleanly under roof join) -->
+  <path d="M 72 116.5 L 72 188 Q 72 202 86 202 L 170 202 Q 184 202 184 188 L 184 116.5" fill="none" stroke="url(#houseGrad)" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round"/>
+
+  <!-- Roof -->
+  <path d="M 50 134 L 128 72 L 206 134" fill="none" stroke="url(#houseGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AWS Lambda symbol inside the house -->
+  <g fill="none" stroke="url(#lambdaGrad)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" filter="url(#lambdaGlow)">
+    <path d="M 107.5 114 L 119.5 114 L 151.5 178"/>
+    <path d="M 132.5 140 L 104.5 178"/>
+  </g>
+</svg>
